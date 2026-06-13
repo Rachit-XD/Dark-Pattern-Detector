@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DarkShield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⚠</span>
+        <span class="logo-text">DARK<span class="accent">SHIELD</span></span>
+      </div>
+      <div class="status-dot" id="statusDot"></div>
+    </header>
+
+    <!-- API Key setup screen -->
+    <div class="screen" id="setupScreen">
+      <p class="setup-label">Enter your Gemini API key to get started</p>
+      <input type="password" id="apiKeyInput" class="api-input" placeholder="Paste your API key..." />
+      <button class="btn btn-primary" id="saveKeyBtn">Save Key</button>
+      <p class="hint">Your key is stored locally in your browser only.</p>
+    </div>
+
+    <!-- Main screen -->
+    <div class="screen hidden" id="mainScreen">
+      <div class="action-row">
+        <button class="btn btn-primary" id="scanBtn">
+          <span class="btn-icon">⟳</span> Scan Page
+        </button>
+        <button class="btn btn-ghost" id="clearBtn">Clear</button>
+        <button class="btn btn-ghost btn-tiny" id="resetKeyBtn">⚙</button>
+      </div>
+
+      <!-- Loading state -->
+      <div class="loading hidden" id="loading">
+        <div class="spinner"></div>
+        <span>Analyzing page...</span>
+      </div>
+
+      <!-- Results -->
+      <div id="results"></div>
+
+      <!-- Empty state -->
+      <div class="empty hidden" id="emptyState">
+        <div class="empty-icon">✓</div>
+        <p>No dark patterns detected.</p>
+        <p class="hint">This page appears to be clean.</p>
+      </div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
